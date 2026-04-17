@@ -1,0 +1,332 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Manrope:wght@400;500;700;800&display=swap');
+
+.app-shell {
+  position: relative;
+  padding: 48px clamp(20px, 4vw, 48px) 56px;
+}
+
+.orb {
+  position: fixed;
+  width: 32rem;
+  height: 32rem;
+  border-radius: 50%;
+  filter: blur(64px);
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+.orb-left {
+  left: -10rem;
+  top: -8rem;
+  background: radial-gradient(circle, rgba(130, 175, 255, 0.7), transparent 72%);
+}
+
+.orb-right {
+  right: -12rem;
+  top: 12rem;
+  background: radial-gradient(circle, rgba(255, 205, 145, 0.5), transparent 70%);
+}
+
+.hero-panel,
+.content-grid {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(20rem, 0.7fr);
+  gap: 24px;
+  align-items: end;
+  margin-bottom: 28px;
+}
+
+.eyebrow,
+.section-kicker,
+.hero-card-label,
+.location-chip,
+.meter-label-row span,
+.status-cards span,
+.hint-box span {
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  font-size: 0.72rem;
+  color: var(--accent-2);
+}
+
+.hero-panel h1,
+.hero-panel h2,
+.content-grid h2 {
+  font-family: var(--font-display);
+  margin: 0;
+  color: var(--text-strong);
+}
+
+.hero-panel h1 {
+  font-size: clamp(3.2rem, 9vw, 5.8rem);
+  line-height: 0.95;
+  margin-top: 10px;
+}
+
+.hero-copy {
+  max-width: 52rem;
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  margin-top: 16px;
+}
+
+.hero-card,
+.glass-panel {
+  background: linear-gradient(180deg, rgba(16, 20, 31, 0.84), rgba(8, 10, 18, 0.9));
+  border: 1px solid rgba(157, 171, 204, 0.16);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(24px);
+}
+
+.hero-card {
+  border-radius: 28px;
+  padding: 22px 24px;
+}
+
+.hero-card strong {
+  display: block;
+  color: var(--text-strong);
+  margin-top: 12px;
+  margin-bottom: 10px;
+  font-size: 1.15rem;
+}
+
+.hero-card p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr) minmax(18rem, 22rem);
+  gap: 22px;
+  align-items: start;
+}
+
+.glass-panel {
+  border-radius: 28px;
+  padding: 22px;
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 18px;
+}
+
+.panel-heading.solo {
+  margin-bottom: 24px;
+}
+
+.location-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(118, 146, 204, 0.12);
+  border: 1px solid rgba(118, 146, 204, 0.25);
+}
+
+.copy-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: grid;
+  gap: 14px;
+}
+
+.copy-list li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--text-muted);
+}
+
+.copy-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
+  box-shadow: 0 0 12px rgba(135, 171, 255, 0.5);
+}
+
+.copy-list.compact {
+  margin-top: 12px;
+}
+
+.info-panel h2 + .copy-list {
+  margin-bottom: 28px;
+}
+
+.game-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid rgba(245, 241, 225, 0.1);
+  background:
+    radial-gradient(circle at top, rgba(246, 238, 215, 0.08), transparent 40%),
+    linear-gradient(180deg, #0b0f18, #05070d);
+}
+
+.game-host {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  min-height: 320px;
+  overflow: hidden;
+}
+
+.game-host canvas {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.frame-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(4, 7, 12, 0.3), transparent 30%, transparent 70%, rgba(4, 7, 12, 0.45)),
+    radial-gradient(circle, transparent 45%, rgba(2, 4, 8, 0.45));
+}
+
+.controls-grid {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.control-pill {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(249, 240, 212, 0.08);
+  border: 1px solid rgba(249, 240, 212, 0.12);
+  color: var(--text-soft);
+  font-size: 0.92rem;
+}
+
+.meter-block + .meter-block {
+  margin-top: 20px;
+}
+
+.meter-label-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: var(--text-soft);
+}
+
+.meter-label-row strong {
+  color: var(--text-strong);
+  font-size: 0.95rem;
+}
+
+.meter-track {
+  position: relative;
+  overflow: hidden;
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.meter-track::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent);
+}
+
+.meter-fill {
+  height: 100%;
+  border-radius: inherit;
+  position: relative;
+}
+
+.warm .meter-fill {
+  background: linear-gradient(90deg, #e08f64, #ffd08d);
+}
+
+.cool .meter-fill {
+  background: linear-gradient(90deg, #6fb7ff, #d4edff);
+}
+
+.danger .meter-fill {
+  background: linear-gradient(90deg, #8f3d47, #f08f8b);
+}
+
+.status-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.status-cards article,
+.hint-box {
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.status-cards article {
+  padding: 14px;
+}
+
+.status-cards strong {
+  display: block;
+  margin-top: 8px;
+  color: var(--text-strong);
+}
+
+.hint-box {
+  margin-top: 18px;
+  padding: 16px;
+}
+
+.hint-box p {
+  margin: 10px 0 0;
+  color: var(--text-muted);
+}
+
+@media (max-width: 1180px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    padding: 28px 14px 36px;
+  }
+
+  .glass-panel,
+  .hero-card {
+    border-radius: 22px;
+    padding: 18px;
+  }
+
+  .game-host {
+    min-height: 220px;
+  }
+
+  .status-cards {
+    grid-template-columns: 1fr;
+  }
+}
